@@ -1,0 +1,16 @@
+SPRING AI SITE FACTORY v2.5 — BUILD RESULT
+========================================
+DATE: 2026-11-07
+STATUS: CODE PACKAGE CREATED; FULL COMPOSE STARTUP UNVERIFIED HERE
+COMPONENTS: n8n / Next.js web / Spring FastAPI / Tool Router Fastify /
+            Tools FastAPI+Playwright / Model Gateway FastAPI
+FEATURES: projects + site preview, persistent chats + SSE, engine selection,
+          auto-imported n8n workflow, generated sample website, manifest tools,
+          file write approval, scoped file paths, tool logs, settings schema.
+START ON WINDOWS: double-click start.bat (requires Docker Desktop)
+START ON LINUX/MAC: ./start.sh (requires Docker and Compose)
+BROWSER: http://localhost:3000
+OFFLINE TESTS: 4/4 Python integration/smoke tests passed
+DOCKER/NPM: unavailable in the packaging environment, see TEST-REPORT.md
+LIMITATIONS: no frontend auth, no token-by-token streaming,
+             real DeepSeek/Unsloth requires credentials/external model server.

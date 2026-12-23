@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+process.env.ROUTER_KEY='test-secret';
+const {createApp}=await import('../server.js');
+const manifest={name:'filesystem.create-folder',parameters:{type:'object',required:['projectName'],additionalProperties:false,properties:{projectName:{type:'string',minLength:1}}}};
+const scrape={name:'scrape.scrape',parameters:{type:'object',required:['url'],properties:{url:{type:'string'}}}};
+const registry=new Map([[manifest.name,manifest],[scrape.name,scrape]]);
+const logs=[];
+const app=createApp({getManifests:async()=>registry,invoke:async (name,params)=>{
+  if(params.projectName==='fail')throw Error('simulated failure');return {ok:true,name};
+},writeLogs:async rows=>logs.push(...rows)});
+const go=(calls,auth=true)=>app.inject({method:'POST',url:'/execute',headers:auth?{'x-router-key':'test-secret'}:{},payload:{calls}});
+const call=(tool='filesystem.create-folder',params={projectName:'demo'})=>({tool,params});
+test('401 unauthenticated',async()=>assert.equal((await go([call()],false)).statusCode,401));
+test('400 body missing calls',async()=>assert.equal((await app.inject({method:'POST',url:'/execute',headers:{'x-router-key':'test-secret'},payload:{x:1}})).statusCode,400));
+test('empty batch skipped',async()=>assert.deepEqual((await go([])).json().results,[]));
+test('unregistered tool not_allowed',async()=>assert.equal((await go([call('unknown',{})])).json().results[0].status,'not_allowed'));
+test('bad_json when params missing',async()=>assert.equal((await go([{tool:'filesystem.create-folder'}])).statusCode,400));
+test('schema_invalid',async()=>assert.equal((await go([call('filesystem.create-folder',{})])).json().results[0].status,'schema_invalid'));
+test('successful tool execution',async()=>assert.equal((await go([call()])).json().results[0].status,'ok'));
+test('partial failure preserved',async()=>{const j=(await go([call(),call('filesystem.create-folder',{projectName:'fail'})])).json();assert.deepEqual(j.results.map(x=>x.status),['ok','error']);assert.equal(j.ok,false);});
+test('scrape dispatched',async()=>assert.equal((await go([call('scrape.scrape',{url:'https://example.com'})])).json().results[0].tool,'scrape.scrape'));
+test('result order maintained',async()=>assert.deepEqual((await go([call('scrape.scrape',{url:'https://example.com'}),call()])).json().results.map(x=>x.index),[0,1]));

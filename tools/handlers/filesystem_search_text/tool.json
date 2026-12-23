@@ -1,0 +1,24 @@
+{
+  "name": "filesystem.search-text",
+  "description": "Proje dosyalarinda metin arar",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "projectName",
+      "query"
+    ],
+    "properties": {
+      "projectName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "additionalProperties": false
+  }
+}

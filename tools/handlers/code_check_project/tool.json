@@ -1,0 +1,18 @@
+{
+  "name": "code.check-project",
+  "description": "Kirik baglanti, CSS/JS/JSON/Python hatasi, mobil/title kontrolu",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "projectName"
+    ],
+    "properties": {
+      "projectName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "additionalProperties": false
+  }
+}

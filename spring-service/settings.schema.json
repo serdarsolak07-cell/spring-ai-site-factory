@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "fields": [
+    {
+      "key": "language",
+      "type": "enum",
+      "label": "Dil / Language",
+      "description": "Arayüz ve model cevap dili. / Interface and model reply language.",
+      "options": [
+        {
+          "value": "tr",
+          "label": "Türkçe"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    },
+    {
+      "key": "defaultEngine",
+      "type": "enum",
+      "label": "Varsayılan model",
+      "description": "Yeni sohbetlerde kullanılacak motor.",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Otomatik"
+        },
+        {
+          "value": "local",
+          "label": "Yerel / Demo"
+        },
+        {
+          "value": "cloud",
+          "label": "DeepSeek Bulut"
+        },
+        {
+          "value": "nvidia",
+          "label": "NVIDIA Nemotron"
+        }
+      ]
+    },
+    {
+      "key": "historyLimit",
+      "type": "integer",
+      "label": "Bağlam mesaj sayısı",
+      "description": "Modelin geçmişten okuyacağı mesaj adedi.",
+      "options": [
+        {
+          "value": 5,
+          "label": "5 mesaj"
+        },
+        {
+          "value": 10,
+          "label": "10 mesaj"
+        },
+        {
+          "value": 20,
+          "label": "20 mesaj"
+        },
+        {
+          "value": 30,
+          "label": "30 mesaj"
+        },
+        {
+          "value": 40,
+          "label": "40 mesaj"
+        }
+      ]
+    },
+    {
+      "key": "contextTokens",
+      "type": "integer",
+      "label": "Bağlam penceresi (token)",
+      "description": "%80 dolunca eski konuşma özetlenip devam edilir.",
+      "options": [
+        {
+          "value": 4096,
+          "label": "4096"
+        },
+        {
+          "value": 8192,
+          "label": "8192"
+        },
+        {
+          "value": 16384,
+          "label": "16384"
+        },
+        {
+          "value": 32768,
+          "label": "32768"
+        },
+        {
+          "value": 65536,
+          "label": "65536"
+        },
+        {
+          "value": 131072,
+          "label": "131072"
+        }
+      ]
+    },
+    {
+      "key": "contextThreshold",
+      "type": "float",
+      "label": "Özetleme eşiği",
+      "description": "Bağlam bu orana ulaşınca eski konuşma özetlenip devam edilir.",
+      "options": [
+        {
+          "value": 0.5,
+          "label": "%50"
+        },
+        {
+          "value": 0.6,
+          "label": "%60"
+        },
+        {
+          "value": 0.7,
+          "label": "%70"
+        },
+        {
+          "value": 0.8,
+          "label": "%80"
+        },
+        {
+          "value": 0.9,
+          "label": "%90"
+        }
+      ]
+    },
+    {
+      "key": "skillMode",
+      "type": "enum",
+      "label": "Skill seçimi",
+      "description": "Otomatik: göreve göre seçilir. Manuel: sadece işaretlediklerin. Kapalı: skill kullanılmaz.",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Otomatik"
+        },
+        {
+          "value": "manual",
+          "label": "Manuel"
+        },
+        {
+          "value": "off",
+          "label": "Kapalı"
+        }
+      ]
+    },
+    {
+      "key": "theme",
+      "type": "enum",
+      "label": "Arayüz teması",
+      "description": "Görünüm tercihiniz bu çalışma alanına kaydedilir.",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Koyu"
+        },
+        {
+          "value": "light",
+          "label": "Açık"
+        }
+      ]
+    }
+  ]
+}

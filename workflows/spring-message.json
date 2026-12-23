@@ -1,0 +1,195 @@
+{
+  "name": "Spring v2.5 • Webhook → Model → Tool Router → Spring SSE",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "spring-message",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "spring-hook",
+      "name": "Spring webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -600,
+        200
+      ],
+      "webhookId": "spring-v25-hook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "verify-spring-key",
+              "leftValue": "={{ $json.headers[\"x-workflow-key\"] }}",
+              "rightValue": "={{ $env.INTERNAL_KEY }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "id": "spring-authorize",
+      "name": "Verify Spring key",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -475,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://model-gateway:8000/generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Key",
+              "value": "={{ $env.INTERNAL_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($(\"Spring webhook\").first().json.body) }}",
+        "options": {
+          "timeout": 620000
+        }
+      },
+      "id": "spring-model",
+      "name": "Model gateway",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -340,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://tool-router:7071/execute",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Router-Key",
+              "value": "={{ $env.ROUTER_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ calls: $json.calls || [], source: \"n8n-spring-v25\" }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "spring-tools",
+      "name": "Tool Router HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -70,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ \"http://spring-service:7072/internal/messages/\" + $(\"Spring webhook\").first().json.body.messageId + \"/complete\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Key",
+              "value": "={{ $env.INTERNAL_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $(\"Model gateway\").first().json.content, engineUsed: $(\"Model gateway\").first().json.engineUsed, toolCalls: $json.results || [], tokensIn: $(\"Model gateway\").first().json.tokensIn || 0, tokensOut: $(\"Model gateway\").first().json.tokensOut || 0 }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "spring-complete",
+      "name": "Spring callback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        210,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Spring webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify Spring key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model gateway": {
+      "main": [
+        [
+          {
+            "node": "Tool Router HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool Router HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Spring callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Spring key": {
+      "main": [
+        [
+          {
+            "node": "Model gateway",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "id": "spring-v25-workflow",
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,18 @@
+{
+  "name": "scrape.scrape",
+  "description": "Scrape any public website (no allowlist; private/local IP protection stays)",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048
+      }
+    },
+    "additionalProperties": false
+  }
+}

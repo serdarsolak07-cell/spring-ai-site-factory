@@ -1,0 +1,7 @@
+# Optional local overrides. Copy to compose.override.yaml (git-ignored) and edit.
+# Example: move n8n to another local port if 5678 is already in use.
+# services:
+#   n8n:
+#     ports: !override ["127.0.0.1:5679:5678"]
+#     environment:
+#       WEBHOOK_URL: http://localhost:5679/

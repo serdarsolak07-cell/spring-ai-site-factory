@@ -1,0 +1,50 @@
+{
+  "name": "browser.run",
+  "description": "Run safe interaction steps on the local project preview",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "projectName"
+    ],
+    "properties": {
+      "projectName": {
+        "type": "string",
+        "minLength": 1
+      },
+      "steps": {
+        "type": "array",
+        "maxItems": 15,
+        "items": {
+          "type": "object",
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "click",
+                "fill",
+                "screenshot",
+                "wait",
+                "press",
+                "select",
+                "scroll",
+                "assert-text"
+              ]
+            },
+            "selector": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

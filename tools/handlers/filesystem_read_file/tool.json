@@ -1,0 +1,24 @@
+{
+  "name": "filesystem.read-file",
+  "description": "Projedeki metin dosyasini okur",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "projectName",
+      "path"
+    ],
+    "properties": {
+      "projectName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "browser.test-site",
+  "description": "Launch Chromium against the local project preview",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "projectName"
+    ],
+    "properties": {
+      "projectName": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "additionalProperties": false
+  }
+}
